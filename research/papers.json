@@ -1,0 +1,45 @@
+[
+  {
+    "title": "A Generative Face Video Coding Framework with Disentangled and Consistent Background",
+    "authors": [
+      "Shiv Gehlot",
+      "Guan-Ming Su",
+      "Peng Yin",
+      "Sean McCarthy",
+      "Gary J. Sullivan"
+    ],
+    "year": 2025,
+    "venue": "IEEE ICIP",
+    "spotlight": true,
+    "award": "Best Industry Paper Award",
+    "summary": "AFIB keeps the background steady as the speaker moves by animating the portrait separately and blending it with an inpainted background.",
+    "project": "afib/",
+    "paper": "https://doi.org/10.1109/ICIP55913.2025.11084542",
+    "bibtex": "afib/citation.bib",
+    "thumbnail": "afib/assets/cfte.png",
+    "thumbnailLabel": "CFTE",
+    "thumbnailAlt": "CFTE bends the grid behind the speaker.",
+    "comparison": "afib/assets/cfte-afib.png",
+    "comparisonLabel": "CFTE + AFIB",
+    "comparisonAlt": "With AFIB the grid stays straight."
+  },
+  {
+    "title": "LViCAR: Diffusion Models for Perceptual Quality Enhancement in Video Compression Artifact Reduction",
+    "authors": [
+      "Shiv Gehlot",
+      "Guan-Ming Su"
+    ],
+    "year": 2025,
+    "venue": "MMGR · ACM Multimedia Workshop",
+    "summary": "LViCAR uses latent diffusion to reduce compression artifacts and reconstruct fine textures while keeping details consistent across frames.",
+    "project": "lvicar/",
+    "paper": "https://doi.org/10.1145/3746266.3762159",
+    "bibtex": "lvicar/citation.bib",
+    "thumbnail": "lvicar/assets/basketball-input.webp",
+    "thumbnailLabel": "Compressed · QP 42",
+    "thumbnailAlt": "A basketball hoop and ball with visible compression artifacts.",
+    "comparison": "lvicar/assets/basketball-lvicar.webp",
+    "comparisonLabel": "LViCAR",
+    "comparisonAlt": "The enhanced hoop, net and basketball."
+  }
+]

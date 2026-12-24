@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://shivgahlout.github.io/research/lvicar/">
+<title>LViCAR: Diffusion Models for Perceptual Quality Enhancement in Video Compression Artifact Reduction</title>
+<meta name="description" content="Compare compressed frames with LViCAR and explore results on 18 JCT-VC video sequences. A paper by Shiv Gehlot and Guan-Ming Su at MMGR 2025.">
+<meta name="citation_title" content="LViCAR: Diffusion Models for Perceptual Quality Enhancement in Video Compression Artifact Reduction">
+<meta name="citation_author" content="Gehlot, Shiv">
+<meta name="citation_author" content="Su, Guan-Ming">
+<meta name="citation_publication_date" content="2025">
+<meta name="citation_conference_title" content="Proceedings of the 3rd International Workshop on Deep Multimodal Generation and Retrieval">
+<meta name="citation_firstpage" content="1">
+<meta name="citation_lastpage" content="10">
+<meta name="citation_doi" content="10.1145/3746266.3762159">
+<link rel="icon" href="assets/mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="sprites" aria-hidden="true">
+ <symbol id="up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+ <symbol id="braces" viewBox="0 0 24 24"><path d="M9 3H8C6 3 6 5 6 7v2q0 3-4 3 4 0 4 3v2q0 4 2 4h1m6 0h1q2 0 2-4v-2q0-3 4-3-4 0-4-3V7q0-4-2-4h-1"/></symbol>
+</svg>
+<header>
+ <div class="wrap top">
+  <a class="brand" href="#overview"><img src="assets/mark.svg" width="30" height="30" alt="">LViCAR</a>
+  <nav aria-label="Sections"><a href="#overview" aria-current="location">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Citation</a></nav>
+  <a class="venue" href="../index.html"><svg aria-hidden="true" style="transform:rotate(180deg)"><use href="#arrow"/></svg> Research</a>
+ </div>
+</header>
+<main>
+ <section id="overview" class="hero">
+  <div class="wrap intro">
+   <div class="summary">
+    <div class="honors"><a href="https://videorelation.nextcenter.org/MMGR2025/" target="_blank" rel="noopener">MMGR 2025 · ACM Multimedia Workshop</a></div>
+    <h1>LViCAR: Diffusion Models for Perceptual Quality Enhancement in Video Compression Artifact Reduction</h1>
+    <div class="authors"><span><span><a href="https://shivgahlout.github.io/">Shiv Gehlot</a></span><span>Guan-Ming Su</span></span></div>
+    <p class="affiliation">Dolby Laboratories</p>
+    <div class="actions">
+     <a class="button primary" href="https://doi.org/10.1145/3746266.3762159" target="_blank" rel="noopener">Read paper <svg class="small"><use href="#up-right"/></svg></a>
+     <a class="button" href="#citation"><svg><use href="#braces"/></svg>BibTeX</a>
+    </div>
+   </div>
+   <figure class="demo" aria-label="Interactive comparison at QP 42">
+    <div class="stage">
+     <img id="after" src="assets/basketball-lvicar.webp" alt="Basketball hoop enhanced by LViCAR">
+     <img id="before" src="assets/basketball-input.webp" alt="Compressed basketball hoop">
+     <div class="labels" aria-live="polite"><span id="baseLabel">Compressed</span><span id="ourLabel">LViCAR</span></div>
+     <div class="divider"><span><svg viewBox="0 0 28 22"><path d="m9 6-5 5 5 5m10-10 5 5-5 5"/></svg></span></div>
+     <input type="range" id="split" min="0" max="100" value="48" aria-label="Drag to compare with LViCAR">
+    </div>
+    <figcaption>
+     <div class="frames" role="group" aria-label="Choose a scene">
+      <button data-src0="assets/basketball-input.webp" data-scene="Basketball" title="Basketball" aria-label="Basketball" aria-pressed="true"><img src="assets/basketball-lvicar.webp" alt=""></button>
+      <button data-src0="assets/kristen-input.webp" data-src1="assets/kristen-mwgan.webp" data-src2="assets/kristen-mwgan-plus.webp" data-src3="assets/kristen-autovqe.webp" data-scene="KristenAndSara" title="KristenAndSara" aria-label="KristenAndSara" aria-pressed="false"><img src="assets/kristen-lvicar.webp" alt=""></button>
+      <button data-src0="assets/park-input.webp" data-src1="assets/park-mwgan.webp" data-src2="assets/park-mwgan-plus.webp" data-src3="assets/park-autovqe.webp" data-scene="ParkScene" title="ParkScene" aria-label="ParkScene" aria-pressed="false"><img src="assets/park-lvicar.webp" alt=""></button>
+      <button data-src0="assets/racehorses-input.webp" data-src1="assets/racehorses-mwgan.webp" data-src2="assets/racehorses-mwgan-plus.webp" data-src3="assets/racehorses-autovqe.webp" data-scene="RaceHorses" title="RaceHorses" aria-label="RaceHorses" aria-pressed="false"><img src="assets/racehorses-lvicar.webp" alt=""></button>
+      <button data-src0="assets/traffic-input.webp" data-src1="assets/traffic-mwgan.webp" data-src2="assets/traffic-mwgan-plus.webp" data-src3="assets/traffic-autovqe.webp" data-scene="Traffic" title="Traffic" aria-label="Traffic" aria-pressed="false"><img src="assets/traffic-lvicar.webp" alt=""></button>
+      <button data-src0="assets/bubbles-input.webp" data-src1="assets/bubbles-mwgan.webp" data-src2="assets/bubbles-mwgan-plus.webp" data-src3="assets/bubbles-autovqe.webp" data-scene="BlowingBubbles" title="BlowingBubbles" aria-label="BlowingBubbles" aria-pressed="false"><img src="assets/bubbles-lvicar.webp" alt=""></button>
+     </div>
+     <span class="hint"><svg viewBox="0 0 24 24"><path d="M2 12h20M6 8l-4 4 4 4m12-8 4 4-4 4M12 4v3m0 10v3"/></svg>Drag to compare</span>
+    </figcaption>
+    <div class="scene-meta">
+     <span id="sceneName" aria-live="polite">Basketball · QP 42</span>
+     <label id="baselineBox" hidden><span class="sr">Left image</span><select id="baseline">
+      <option value="0">Compressed</option><option value="1">MW-GAN</option><option value="2">MW-GAN+</option><option value="3">AutoVQE</option>
+     </select></label>
+     <span id="origin">Figure 1</span>
+    </div>
+   </figure>
+  </div>
+ </section>
+ <div class="metrics">
+  <div class="wrap numbers">
+   <div><strong>−0.071</strong><p>Mean ΔLPIPS at QP 42</p></div>
+   <div><strong>14 <span>of 18</span></strong><p>Sequences with the lowest ΔLPIPS</p></div>
+   <div><strong>2 <span>codecs</span></strong><p>HEVC and AVC tested</p></div>
+  </div>
+ </div>
+ <section class="wrap section" id="method">
+  <div class="intro-row"><h2>How LViCAR works</h2>
+   <p>Heavy compression can turn the fine lines of a basketball net into blocks and leave halos around edges. LViCAR uses latent diffusion to reconstruct texture at the original video resolution. It processes neighboring frames together to keep those details consistent over time.</p>
+  </div>
+  <figure class="diagram architecture">
+   <button id="openDiagram" aria-haspopup="dialog" aria-label="Enlarge the LViCAR inference pipeline">
+    <img id="pipeline" src="assets/pipeline.png" width="2305" height="1170" loading="lazy" alt="LViCAR encodes a video into overlapping latent windows. A spatiotemporal U-Net denoises each window, with optional masking and motion compensation, before the decoder reconstructs the video.">
+   </button>
+   <figcaption>Figure 2 · Inference pipeline <button id="expand">Enlarge <svg><use href="#up-right"/></svg></button></figcaption>
+  </figure>
+  <dialog id="zoom" aria-labelledby="diagramTitle">
+   <div class="modal-heading"><h3 id="diagramTitle">LViCAR inference pipeline</h3><button id="closeDiagram" aria-label="Close diagram" autofocus>×</button></div>
+   <div class="wide" tabindex="0"><img id="largeDiagram" alt="Enlarged version of the inference pipeline from Figure 2"></div>
+  </dialog>
+  <div class="steps">
+   <div><h3><span>01</span> Encode the video</h3><p>A spatiotemporal autoencoder maps the compressed frames into latent space. Adjacent windows share half their frames, so both windows use the same representation for each shared frame.</p></div>
+   <div><h3><span>02</span> Denoise across windows</h3><p>The U-Net uses the compressed video to guide reconstruction. At each denoising step, LViCAR averages predictions for shared frames to reduce flicker at window boundaries.</p></div>
+   <div><h3><span>03</span> Stabilize fine details</h3><p>Optional optical flow aligns adjacent frames before blending them in RGB space. A small perturbation in latent space counteracts the blur that blending can introduce.</p></div>
+  </div>
+  <div class="controlled">
+   <h3>Controlling how much a face changes</h3>
+   <p>Enhancement can alter the shape of eyes or lips. A segmentation mask lets LViCAR retain more of the input in those regions. Applying the mask to the predicted clean latent constrains the result more strongly than applying it to the noisy latent.</p>
+   <div class="gallery">
+    <figure><img src="assets/control-input.webp" loading="lazy" alt="Compressed facial crop with the eyes and mouth marked"><figcaption>Compressed · QP 27</figcaption></figure>
+    <figure><img src="assets/control-enhanced.webp" loading="lazy" alt="Enhancement without masking"><figcaption>Without masking</figcaption></figure>
+    <figure><img src="assets/control-clean.webp" loading="lazy" alt="Mask on the estimated clean latent"><figcaption>Clean latent mask</figcaption></figure>
+    <figure><img src="assets/control-noisy.webp" loading="lazy" alt="Mask on the noisy latent"><figcaption>Noisy latent mask</figcaption></figure>
+   </div>
+   <small>Figure 8 · The yellow boxes mark regions where changes in facial features are easiest to see.</small>
+  </div>
+ </section>
+ <section class="results" id="results">
+  <div class="wrap section">
+   <h2>Perceptual quality at QP 42</h2>
+   <p>Across 18 JCT-VC test sequences, LViCAR reduced LPIPS by an average of 0.071 relative to the compressed input. The next best average reduction was 0.055 for MW-GAN+. Select a sequence to compare all nine methods.</p>
+   <div class="controls">
+    <h3>Change in LPIPS</h3>
+    <label class="picker">Sequence <select id="sequence"><option value="18">All sequences · Mean</option><option value="0">Traffic · Class A</option><option value="1">PeopleOnStreet · Class A</option><option value="2">Kimono · Class B</option><option value="3">ParkScene · Class B</option><option value="4">Cactus · Class B</option><option value="5">BQTerrace · Class B</option><option value="6">BasketballDrive · Class B</option><option value="7">RaceHorses · Class C</option><option value="8">BQMall · Class C</option><option value="9">PartyScene · Class C</option><option value="10">BasketballDrill · Class C</option><option value="11">RaceHorses · Class D</option><option value="12">BQSquare · Class D</option><option value="13">BlowingBubbles · Class D</option><option value="14">BasketballPass · Class D</option><option value="15">FourPeople · Class E</option><option value="16">Johnny · Class E</option><option value="17">KristenAndSara · Class E</option></select></label>
+   </div>
+   <table class="score-table">
+    <caption class="sr" id="tableCaption">Mean change in LPIPS across 18 sequences</caption>
+    <thead><tr><th scope="col">Method</th><th scope="col">ΔLPIPS ↓</th></tr></thead>
+    <tbody id="scores"><tr class="other"><th scope="row">Li et al.</th><td>+0.027</td></tr>
+<tr class="other"><th scope="row">DS-CNN</th><td>+0.028</td></tr>
+<tr class="other"><th scope="row">MFQE 2.0</th><td>+0.060</td></tr>
+<tr class="other"><th scope="row">CVRGAN</th><td>−0.021</td></tr>
+<tr class="other"><th scope="row">MW-GAN</th><td>−0.028</td></tr>
+<tr class="other"><th scope="row">MW-GAN+</th><td>−0.055</td></tr>
+<tr class="other"><th scope="row">AutoVQE</th><td>+0.002</td></tr>
+<tr class="other"><th scope="row">Upscale-A-Video</th><td>−0.030</td></tr>
+<tr class="best"><th scope="row">LViCAR</th><td>−0.071</td></tr>
+</tbody>
+   </table>
+   <small aria-live="polite" id="leader">LViCAR has the lowest mean ΔLPIPS (−0.071).</small>
+   <small>Table 1 · ΔLPIPS equals the enhanced score minus the compressed score. Negative values indicate improvement. The evaluation used neither optical flow smoothing nor controlled enhancement.</small>
+   <a class="doi data-link" href="LViCAR-Table1.csv" download="LViCAR-Table1.csv"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></svg>Download per-sequence scores (CSV)</a>
+   <div class="generalization">
+    <h3>Testing at higher compression levels</h3>
+    <p>The model trained on HEVC at QP 37 was also evaluated on HEVC and AVC at QP 47 and 51. LViCAR had better average CLIPIQA and temporal consistency scores than MW-GAN+ in all four settings. MW-GAN+ had the larger average PSNR gain at QP 47 for both codecs.</p>
+    <small>Table 2 · Results on the first 100 frames of each test sequence.</small>
+   </div>
+  </div>
+ </section>
+ <section class="wrap section" id="citation">
+  <div class="cite-head"><div><h2>Citation</h2></div>
+   <div class="actions"><a class="button" href="citation.bib" download="gehlot2025lvicar.bib"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></svg>Download .bib</a><button class="button primary" id="copy"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">Copy BibTeX</span></button></div>
+  </div>
+  <pre tabindex="0"><code id="bib">@inproceedings{gehlot2025lvicar,
+  author    = {Shiv Gehlot and Guan-Ming Su},
+  title     = {{LViCAR}: Diffusion Models for Perceptual Quality Enhancement in Video Compression Artifact Reduction},
+  booktitle = {Proceedings of the 3rd International Workshop on Deep Multimodal Generation and Retrieval},
+  series    = {MMGR '25},
+  year      = {2025},
+  pages     = {1--10},
+  publisher = {Association for Computing Machinery},
+  doi       = {10.1145/3746266.3762159}
+}</code></pre>
+  <a class="doi" href="https://doi.org/10.1145/3746266.3762159">DOI 10.1145/3746266.3762159 <svg><use href="#up-right"/></svg></a>
+ </section>
+</main>
+
+<footer><div class="wrap"><p><a class="all-research" href="../index.html">← All research</a><br>Figures 1, 2, 5 and 8 from <a href="https://doi.org/10.1145/3746266.3762159">LViCAR</a> by Shiv Gehlot and Guan-Ming Su, © 2025. Cropped and resized under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>.</p><a href="#overview">Back to top <svg><use href="#arrow"/></svg></a></div></footer>
+</body>
+</html>
