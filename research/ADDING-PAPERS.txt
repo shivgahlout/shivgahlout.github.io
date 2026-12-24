@@ -10,6 +10,7 @@ https://shivgahlout.github.io/research/
 https://shivgahlout.github.io/research/afib/
 https://shivgahlout.github.io/research/lvicar/
 https://shivgahlout.github.io/research/archival-video/
+https://shivgahlout.github.io/research/sd-urm/
 
 Adding another paper
 1. Add a folder such as research/new-paper/ containing its index.html, figures and other assets. Use relative paths inside this folder.
@@ -32,7 +33,7 @@ Adding another paper
 Only title, year and venue are required. Remove unused fields. You can include a paper without a project page, a project without a thumbnail, or an external project URL. Add a code URL with the key "code". Set "spotlight" to true or supply an "award" string when appropriate. AFIB uses the optional second image for comparison.
 
 Offline preview
-Opening research/index.html directly from a downloaded folder shows all three publications. To test changes to the JSON locally, serve the repository root with python3 -m http.server 8000 --bind 127.0.0.1 and open http://127.0.0.1:8000/research/ in a browser. The website loads DM Sans from Google Fonts when available and otherwise uses system fonts.
+Opening research/index.html directly from a downloaded folder shows all eight publications. To test changes to the JSON locally, serve the repository root with python3 -m http.server 8000 --bind 127.0.0.1 and open http://127.0.0.1:8000/research/ in a browser. The website loads DM Sans from Google Fonts when available and otherwise uses system fonts.
 
 The AFIB project uses Figures 1, 2, 4 and 6 from the ICIP 2025 paper, © 2025 IEEE. Confirm permission to use these excerpts before publishing. Table 1 scores are rounded as printed. Table 2 is the source for bitrate savings.
 
@@ -41,10 +42,10 @@ LViCAR
 The project uses cropped or scaled examples from Figures 1, 2, 5 and 8 of the MMGR 2025 paper by Shiv Gehlot and Guan-Ming Su (https://doi.org/10.1145/3746266.3762159), shared under CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/). Keep this credit with the images. The six examples are still images from the paper. The basketball scene has only compressed and LViCAR crops. Select any of the other five scenes to compare alternative models. Scores and the reported average come from Table 1. The count of sequences with the lowest score is derived from the printed entries.
 
 Repository
-The research index and the survey link to https://github.com/shivgahlout/Awesome-Video-Restoration. The repository README links back to the survey. The survey CSV and BibTeX also ship with the repository. Keep these copies in sync.
+The research index and the paper link to https://github.com/shivgahlout/Awesome-Video-Restoration. The repository README links back to the paper. The reading list and BibTeX are available in the repository as well.
 
-Upgrading from version 3
-Copy research/archival-video/ and update research/index.html, research/research.js and research/papers.json. If you already added other papers, merge the survey entry into your list. The website reads the records in file order. The offline fallback is a static copy in research/index.html. Keep it in sync for visitors who disable JavaScript.
+Display order
+Entries with a thumbnail appear in Featured projects. Text-only entries appear in Other selected publications. Both groups use the order in papers.json. Use equalContribution with an array of names matching the author list to display shared credit. Use publisher for an optional publisher link. Keep the fallback in research/index.html aligned with papers.json.
 
-Archival video survey
+Archival video restoration
 The six image excerpts are from Figure 2 of the authors’ ICNC 2026 paper, © 2026 IEEE. Check reuse permissions before publishing. The full PDF is linked at the conference site. The 28 selected entries are indexed by reference number. The dataset list provides additional resources. To add an entry, copy a list item in archival-video/index.html, set its data attributes and links, then update the count, task options, and reading-list.csv. The page loads without a build step.

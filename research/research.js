@@ -24,17 +24,24 @@ function renderPapers(items) {
     const second = picture(url(p.comparison), p.comparisonAlt, p.comparisonLabel);
     const panels = '<div class="visual' + (second ? '' : ' single') + '">' + first + second + '</div>';
     const frames = first ? (link(dest, panels, 'class="figure-link" aria-label="Open ' + esc(p.title) + '"') || panels) : '';
-    const authors = (p.authors || []).map(name => name === 'Shiv Gehlot' ? '<strong>Shiv Gehlot</strong>' : esc(name)).join(', ');
+    const equal = p.equalContribution || [];
+    const authors = (p.authors || []).map(name => {
+      const byline = name === 'Shiv Gehlot' ? '<strong>Shiv Gehlot</strong>' : esc(name);
+      return byline + (equal.includes(name) ? '<sup>*</sup>' : '');
+    }).join(', ');
     const title = esc(p.title);
     const body = [
       '<div class="details"><span>' + esc(p.venue) + ' · ' + p.year + (p.spotlight ? ' · Spotlight' : '') + '</span>',
       p.award ? '<span class="award">' + trophy + esc(p.award) + '</span>' : '',
       '</div><h3>' + (link(dest, title) || title) + '</h3>',
       authors ? '<p class="authors">' + authors + '</p>' : '',
+      equal.length ? '<p class="equal">* Equal contribution</p>' : '',
       p.summary ? '<p class="summary">' + esc(p.summary) + '</p>' : '',
       '<div class="links">',
-      link(project, 'Project page' + arrow, 'class="project"'),
+      link(frames ? project : '', 'Project page' + arrow, 'class="project"'),
       link(paper, 'Paper' + external, 'target="_blank" rel="noopener noreferrer"'),
+      link(frames ? '' : project, 'Project page' + external, 'target="_blank" rel="noopener noreferrer"'),
+      link(url(p.publisher), 'IEEE Xplore' + external, 'target="_blank" rel="noopener noreferrer"'),
       link(url(p.repository), 'GitHub' + external, 'target="_blank" rel="noopener noreferrer"'),
       link(url(p.code), 'Code' + external, 'target="_blank" rel="noopener noreferrer"'),
       link(url(p.bibtex), 'BibTeX' + download, 'download'),
@@ -43,12 +50,14 @@ function renderPapers(items) {
     return '<article' + (frames ? '' : ' class="no-image"') + '>' + frames + '<div>' + body + '</div></article>';
   }
   if (!Array.isArray(items) || !items.length) throw Error('Expected a nonempty paper list.');
-  const ordered = [];
+  const featured = [], others = [];
   for (const p of items) {
     if (!p.title || !p.venue || !Number.isInteger(p.year)) throw Error('Check title, venue and year.');
-    ordered.push(entry(p));
+    (p.thumbnail ? featured : others).push(entry(p));
   }
-  return '<section><h2>Selected publications</h2>'+ordered.join('\n')+'</section>';
+  const section = (title, items) => items.length
+    ? '<section><h2>' + title + '</h2>' + items.join('\n') + '</section>' : '';
+  return section('Featured projects', featured) + section('Other selected publications', others);
 }
 if (location.protocol !== 'file:') {
   fetch('./papers.json', {cache:'no-cache'})
