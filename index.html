@@ -315,6 +315,23 @@
         row-gap: 5px;
       }
     }
+    .profiles {
+      margin-top: 13px;
+      gap: 10px 20px;
+    }
+    .profiles a { font-size: .87rem; color: #55565b; font-weight: 500; }
+    .links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    @media (max-width: 600px) {
+      .intro { flex-direction: column; }
+      .links { gap: 10px 15px; }
+      .sections a { font-size: .87rem; }
+    }
+    @media (max-width: 390px) {
+      .sections a i { display: none; }
+    }
+    @media (min-width: 701px) and (max-width: 890px) {
+      .page { margin-left: 6vw; width: 88vw; }
+    }
   </style>
 </head>
 
@@ -368,12 +385,13 @@
 
         </div>
 
-        <nav class="links">
-          <a href="/research/">
-  <i class="fas fa-book-open"></i>
-  Research
-</a>
+        <nav class="links sections" aria-label="Main">
+          <a href="/research/"><i class="fas fa-book-open" aria-hidden="true"></i>Research</a>
+          <a href="/talks/"><i class="fas fa-microphone" aria-hidden="true"></i>Tutorials &amp; Talks</a>
+          <a href="/activities/"><i class="fas fa-award" aria-hidden="true"></i>Activities</a>
+        </nav>
 
+        <nav class="links profiles" aria-label="Profiles">
           <a
             href="https://scholar.google.com/citations?hl=en&user=SmSs6d0AAAAJ&view_op=list_works&sortby=pubdate"
             target="_blank"
@@ -412,7 +430,7 @@
   <footer class="footer">
 
     <span>
-      Last updated · July 2026
+      Last updated · December 2026
     </span>
 
     <span class="visits">
