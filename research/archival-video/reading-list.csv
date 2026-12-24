@@ -1,4 +1,4 @@
-Survey reference,Stage,Task,Method or short title,Focus,Approach,Year,Paper,Code
+Paper reference,Stage,Task,Method or short title,Focus,Approach,Year,Paper,Code
 7,Capture,Film grain,Spatio-temporal film grain removal,Attention-guided video networks,Neural network,2025,https://ieeexplore.ieee.org/abstract/document/11225975,
 8,Capture,Film grain,Film grain removal and synthesis,Learning to remove and regenerate grain,Neural network,2023,https://pubmed.ncbi.nlm.nih.gov/37647187/,
 14,Capture,Denoising,DnCNN,Residual learning for image denoising,CNN,2017,https://arxiv.org/abs/1608.03981,https://github.com/cszn/DnCNN

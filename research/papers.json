@@ -33,13 +33,13 @@
       "Guan-Ming Su"
     ],
     "year": 2026,
-    "venue": "IEEE ICNC · Survey",
+    "venue": "IEEE ICNC",
     "summary": "How do grain, blur and repeated compression accumulate in archival footage? Explore the artifacts and the methods that address them.",
     "project": "archival-video/",
     "paper": "https://www.conf-icnc.org/2026/papers/p734-gehlot.pdf",
     "bibtex": "archival-video/citation.bib",
     "thumbnail": "archival-video/assets/examples.webp",
-    "thumbnailLabel": "Six examples from the survey",
+    "thumbnailLabel": "Examples of archival video degradation",
     "thumbnailAlt": "Film grain, motion blur, low light, NTSC artifacts, interlacing and compression.",
     "repository": "https://github.com/shivgahlout/Awesome-Video-Restoration"
   },
@@ -61,5 +61,104 @@
     "comparison": "lvicar/assets/basketball-lvicar.webp",
     "comparisonLabel": "LViCAR",
     "comparisonAlt": "The enhanced hoop, net and basketball."
+  },
+  {
+    "title": "SD-URM: Stable-Diffusion Based Zero-Shot Universal Restoration Model",
+    "authors": [
+      "Dae Yeol Lee",
+      "Shiv Gehlot",
+      "Lijun Zhang",
+      "Guan-Ming Su"
+    ],
+    "year": 2025,
+    "venue": "IEEE ICIP Workshops",
+    "equalContribution": [
+      "Dae Yeol Lee",
+      "Shiv Gehlot"
+    ],
+    "summary": "SD-URM learns how an image was degraded and uses that information to guide Stable Diffusion during restoration, even when several distortions occur together.",
+    "project": "sd-urm/",
+    "paper": "https://doi.org/10.1109/ICIPW68931.2025.11385987",
+    "bibtex": "sd-urm/citation.bib",
+    "thumbnail": "sd-urm/target.svg",
+    "thumbnailLabel": "Explore five image degradations",
+    "thumbnailAlt": "A resolution test chart with a radial target, color patches and fine line patterns."
+  },
+  {
+    "title": "SyncTrack4D: Cross-Video Motion Alignment and Video Synchronization with Multi-Video 4D Gaussian Splatting",
+    "authors": [
+      "Yonghan Lee",
+      "Tsung-Wei Huang",
+      "Shiv Gehlot",
+      "Jaehoon Choi",
+      "Guan-Ming Su",
+      "Dinesh Manocha"
+    ],
+    "year": 2026,
+    "venue": "CVPR Findings",
+    "paper": "https://arxiv.org/abs/2512.04315",
+    "publisher": "https://ieeexplore.ieee.org/document/11697990",
+    "bibtex": "synctrack4d.bib",
+    "summary": "SyncTrack4D tracks motion across unsynchronized videos to align them in time and reconstruct a dynamic 3D scene."
+  },
+  {
+    "title": "Parametric Shadow Control for Portrait Generation in Text-to-Image Diffusion Models",
+    "authors": [
+      "Haoming Cai",
+      "Tsung-Wei Huang",
+      "Shiv Gehlot",
+      "Brandon Y. Feng",
+      "Sachin Shah",
+      "Guan-Ming Su",
+      "Christopher Metzler"
+    ],
+    "year": 2025,
+    "venue": "ICCV",
+    "paper": "https://openaccess.thecvf.com/content/ICCV2025/papers/Cai_Parametric_Shadow_Control_for_Portrait_Generation_in_Text-to-Image_Diffusion_Models_ICCV_2025_paper.pdf",
+    "project": "https://www.hm-cai.com/tn/projects_html/ShadowDirector/",
+    "bibtex": "shadow-director.bib",
+    "summary": "Shadow Director controls the placement, shape and strength of shadows in generated portraits while keeping the diffusion model frozen."
+  },
+  {
+    "title": "Standardizing Generative Face Video Compression Using Supplemental Enhancement Information",
+    "authors": [
+      "Bolin Chen",
+      "Yan Ye",
+      "Jie Chen",
+      "Ru-Ling Liao",
+      "Shanzhi Yin",
+      "Shiqi Wang",
+      "Kaifa Yang",
+      "Yue Li",
+      "Yiling Xu",
+      "Ye-Kui Wang",
+      "Shiv Gehlot",
+      "Guan-Ming Su",
+      "Peng Yin",
+      "Sean McCarthy",
+      "Gary J. Sullivan"
+    ],
+    "year": 2026,
+    "venue": "IEEE Transactions on Multimedia",
+    "paper": "https://arxiv.org/abs/2410.15105",
+    "publisher": "https://doi.org/10.1109/TMM.2026.3668615",
+    "bibtex": "gfvc-sei.bib",
+    "summary": "Compact descriptions of facial motion travel in supplemental enhancement information (SEI) messages within a coded video stream."
+  },
+  {
+    "title": "Enhanced Generative Machine Listener",
+    "authors": [
+      "Vishnu Raj",
+      "Gouthaman KV",
+      "Shiv Gehlot",
+      "Lars Villemoes",
+      "Arijit Biswas"
+    ],
+    "year": 2026,
+    "venue": "IEEE ICASSP",
+    "paper": "https://arxiv.org/abs/2509.21463",
+    "publisher": "https://doi.org/10.1109/ICASSP55912.2026.11461866",
+    "bibtex": "gmlv2.bib",
+    "summary": "GMLv2 predicts how listeners rate compressed audio by modeling the distribution of their quality scores."
   }
 ]
