@@ -1,0 +1,29 @@
+Survey reference,Stage,Task,Method or short title,Focus,Approach,Year,Paper,Code
+7,Capture,Film grain,Spatio-temporal film grain removal,Attention-guided video networks,Neural network,2025,https://ieeexplore.ieee.org/abstract/document/11225975,
+8,Capture,Film grain,Film grain removal and synthesis,Learning to remove and regenerate grain,Neural network,2023,https://pubmed.ncbi.nlm.nih.gov/37647187/,
+14,Capture,Denoising,DnCNN,Residual learning for image denoising,CNN,2017,https://arxiv.org/abs/1608.03981,https://github.com/cszn/DnCNN
+15,Capture,Denoising,FastDVDnet,Video denoising without optical flow,CNN,2020,https://arxiv.org/abs/1907.01361,https://github.com/m-tassano/fastdvdnet
+17,Capture,Colorization,Colorful Image Colorization,Predicting plausible colors from grayscale,CNN,2016,https://arxiv.org/abs/1603.08511,https://github.com/richzhang/colorization
+24,Creation,Motion blur,Cascaded deep video deblurring,Using sharper details from nearby frames,CNN,2020,https://openaccess.thecvf.com/content_CVPR_2020/papers/Pan_Cascaded_Deep_Video_Deblurring_Using_Temporal_Sharpness_Prior_CVPR_2020_paper.pdf,
+31,Creation,Motion blur,DIVD,Video deblurring with diffusion,Diffusion,2024,https://arxiv.org/abs/2412.00773,
+38,Creation,Low light,Retinexformer,Separating illumination from image content,Transformer,2023,https://arxiv.org/abs/2303.06705,https://github.com/caiyuanhao1998/Retinexformer
+41,Creation,Low light,Zero-DCE,Learning exposure curves without reference images,CNN,2020,https://arxiv.org/abs/2001.06826,https://github.com/Li-Chongyi/Zero-DCE
+47,Creation,Color transfer,NLUT,Video style transfer with 3D lookup tables,Neural network,2023,https://arxiv.org/abs/2303.09170,https://github.com/semchan/NLUT
+49,Delivery,NTSC,Dot crawl and rainbow suppression,Separating brightness and color in NTSC video,Signal processing,2007,https://ieeexplore.ieee.org/abstract/document/4266967,
+55,Delivery,Interlacing,Real-time deep video deinterlacing,Reconstructing missing scan lines,Neural network,2017,https://arxiv.org/abs/1708.00187,
+56,Delivery,Interlacing,Deep Deinterlacing,Recovering progressive video from interlaced fields,Neural network,2020,https://studios.disneyresearch.com/2020/11/10/deep-deinterlacing/,
+63,Delivery,Compression,DCNGAN,Deformable convolutions with quantization-aware processing,GAN,2022,https://rc.signalprocessingsociety.org/conferences/icassp-2022/spsicassp22vid0697,
+69,Delivery,Compression,LViCAR,Latent diffusion for compressed video,Diffusion,2025,https://doi.org/10.1145/3746266.3762159,
+73,Playback,Interpolation,AMT,Estimating multiple motion fields between frames,Optical flow,2023,https://arxiv.org/abs/2304.09790,https://github.com/MCG-NKU/AMT
+79,Playback,Super-resolution,BasicVSR++,Propagating and aligning features across frames,CNN,2022,https://arxiv.org/abs/2104.13371,https://github.com/ckkelvinchan/BasicVSR_PlusPlus
+80,Playback,Super-resolution,RVRT,Recurrent processing with guided deformable attention,Transformer,2022,https://arxiv.org/abs/2206.02146,https://github.com/JingyunLiang/RVRT
+97,Playback,Super-resolution,TecoGAN,Encouraging temporal coherence in generated detail,GAN,2020,https://arxiv.org/abs/1811.09393,https://github.com/thunil/TecoGAN
+98,Playback,Super-resolution,VideoGigaGAN,Synthesizing fine textures across frames,GAN,2025,https://arxiv.org/abs/2404.12388,
+67,Playback,Super-resolution,Upscale-A-Video,Adapting image diffusion to real-world video,Diffusion,2024,https://arxiv.org/abs/2312.06640,https://github.com/sczhou/Upscale-A-Video
+100,Playback,Super-resolution,STAR,Adapting text-to-video models for higher resolution,Diffusion,2025,https://arxiv.org/abs/2501.02976,https://github.com/NJU-PCALab/STAR
+101,Playback,Super-resolution,DOVE,One-step diffusion for real-world video,Diffusion,2025,https://arxiv.org/abs/2505.16239,https://github.com/zhengchen1999/DOVE
+85,All-in-one,Multiple tasks,InstructIR,Restoring images using natural language instructions,CNN,2024,https://arxiv.org/abs/2401.16468,https://github.com/mv-lab/InstructIR
+86,All-in-one,Multiple tasks,PromptIR,Learning prompts for blind image restoration,Transformer,2023,https://arxiv.org/abs/2306.13090,https://github.com/va1shn9v/PromptIR
+93,All-in-one,Multiple tasks,SD-URM,Zero-shot image restoration with Stable Diffusion,Diffusion,2025,https://ieeexplore.ieee.org/abstract/document/11385987,
+94,All-in-one,Multiple tasks,DiffIR2VR-Zero,Extending image restoration models to video,Diffusion,2024,https://arxiv.org/abs/2407.01519,https://github.com/jimmycv07/DiffIR2VR-Zero
+95,All-in-one,Multiple tasks,DiTVR,Zero-shot video restoration with a diffusion transformer,Diffusion,2025,https://arxiv.org/abs/2508.07811,
