@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-<title>AFIB</title>
-<defs>
- <linearGradient id="blue" x1="10" y1="9" x2="46" y2="55" gradientUnits="userSpaceOnUse"><stop stop-color="#447DFF"/><stop offset="1" stop-color="#1640D5"/></linearGradient>
-</defs>
-<path fill="#182950" d="M29 3h20c6.63 0 12 5.37 12 12v34c0 6.63-5.37 12-12 12H36l-.9-7.1h4.5c5 0 8.2-3.3 8.8-8.2l.7-5.4 2.5-1.3c3.1-1.6 3.7-4.8 1.7-7.8l-6.1-9.1C46.5 12.6 39 4.8 29 3Z"/>
-<path fill="url(#blue)" d="M3 25C3 13.2 11.7 6 23.8 6 35 6 43 13.4 43 23.5L49.4 33c.8 1.2.6 2-.6 2.6L45 37.5l-1.1 7.6c-.4 3-2.1 4.5-5 4.5h-8.6L31.6 61H15C8.4 61 3 55.6 3 49Z"/>
-<path fill="white" d="M17.5 21.3a1.7 1.7 0 0 1 2.55-1.47l12.4 7.15a1.7 1.7 0 0 1 0 2.94l-12.4 7.15a1.7 1.7 0 0 1-2.55-1.47Z"/>
-</svg>
