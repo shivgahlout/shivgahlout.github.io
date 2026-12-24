@@ -1,0 +1,35 @@
+Adding projects to shivgahlout.github.io
+
+First upload
+Unzip the archive and upload the entire research folder to the repository root on master. Keep the existing root index.html. In that homepage file, add this link immediately inside <nav class="links"> before Scholar.
+
+<a href="/research/"><i class="fas fa-book-open" aria-hidden="true"></i> Research</a>
+
+The two public paths after deployment are
+https://shivgahlout.github.io/research/
+https://shivgahlout.github.io/research/afib/
+
+Adding another paper
+1. Add a folder such as research/new-paper/ containing its index.html, figures and other assets. Use relative paths inside this folder.
+2. Edit research/papers.json. Add a comma after the previous closing brace, then insert another object before the final closing bracket. Replace the example values below.
+3. Commit your changes. The published list reloads from papers.json, with newest years first. Items within a year follow their order in the file.
+
+{
+  "title": "Full paper title",
+  "year": 2026,
+  "venue": "Conference or journal name",
+  "authors": ["Shiv Gehlot", "Other author"],
+  "summary": "One sentence describing the result.",
+  "project": "new-paper/",
+  "paper": "https://doi.org/your-doi",
+  "thumbnail": "new-paper/thumbnail.jpg",
+  "thumbnailAlt": "What the image shows",
+  "bibtex": "new-paper/citation.bib"
+}
+
+Only title, year and venue are required. Remove unused fields. You can include a paper without a project page, a project without a thumbnail, or an external project URL. Add a code URL with the key "code". Set "spotlight" to true or supply an "award" string when appropriate. AFIB uses the optional second image for comparison.
+
+Offline preview
+Opening research/index.html directly from a downloaded folder shows the initial AFIB listing. To test changes to the JSON locally, serve the repository root with python3 -m http.server 8000 --bind 127.0.0.1 and open http://127.0.0.1:8000/research/ in a browser. The website loads DM Sans from Google Fonts when available and otherwise uses system fonts.
+
+The AFIB project uses Figures 1, 2, 4 and 6 from the ICIP 2025 paper, © 2025 IEEE. Confirm permission to use these excerpts before publishing. Table 1 scores are rounded as printed. Table 2 is the source for bitrate savings.

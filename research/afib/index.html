@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://shivgahlout.github.io/research/afib/">
+<title>AFIB · A Generative Face Video Coding Framework with Disentangled and Consistent Background</title>
+<meta name="description" content="AFIB separates portrait motion from the background for low-bitrate face video coding. Explore decoded frames and results from the ICIP 2025 Best Industry Paper.">
+<meta name="citation_title" content="A Generative Face Video Coding Framework with Disentangled and Consistent Background">
+<meta name="citation_author" content="Gehlot, Shiv">
+<meta name="citation_author" content="Su, Guan-Ming">
+<meta name="citation_author" content="Yin, Peng">
+<meta name="citation_author" content="McCarthy, Sean">
+<meta name="citation_author" content="Sullivan, Gary J.">
+<meta name="citation_publication_date" content="2025">
+<meta name="citation_conference_title" content="2025 IEEE International Conference on Image Processing (ICIP)">
+<meta name="citation_firstpage" content="546">
+<meta name="citation_lastpage" content="551">
+<meta name="citation_doi" content="10.1109/ICIP55913.2025.11084542">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="styles.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="sprites" aria-hidden="true">
+ <symbol id="up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+ <symbol id="paper" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8M8 16h6"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+ <symbol id="braces" viewBox="0 0 24 24"><path d="M9 3H8C6 3 6 5 6 7v2q0 3-4 3 4 0 4 3v2q0 4 2 4h1m6 0h1q2 0 2-4v-2q0-3 4-3-4 0-4-3V7q0-4-2-4h-1"/></symbol>
+</svg>
+<header>
+ <div class="wrap top">
+  <a class="brand" href="#overview"><img src="assets/afib-logo.svg" width="110" height="34" alt="AFIB"></a>
+  <nav aria-label="Sections"><a href="#overview" aria-current="location">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Citation</a></nav>
+  <a class="venue" href="../index.html"><svg style="transform:rotate(180deg)"><use href="#arrow"/></svg> Research</a>
+ </div>
+</header>
+<main>
+ <section id="overview" class="hero">
+  <div class="wrap intro">
+   <div class="summary">
+    <div class="honors"><span class="award"><svg viewBox="0 0 24 24"><path d="M6 3h12v5a6 6 0 0 1-12 0zM6 5H2q0 7 6 7m10-7h4q0 7-6 7M12 14v4m-5 3h10m-8 0 1-3h4l1 3"/></svg>Best Industry Paper Award</span><a href="https://cmsworkshops.com/ICIP2025/view_paper.php?PaperNum=1579" target="_blank" rel="noopener">ICIP 2025 · Spotlight</a></div>
+    <h1>A Generative Face<br> Video Coding Framework<br> with <span>Disentangled and<br> Consistent Background</span></h1>
+    <div class="authors"><span><span><a href="https://shivgahlout.github.io/" title="Shiv Gehlot’s homepage">Shiv Gehlot</a></span><span>Guan-Ming Su</span><span>Peng Yin</span></span><span><span>Sean McCarthy</span><span>Gary J. Sullivan</span></span></div>
+    <p class="affiliation">Dolby Laboratories, Inc.</p>
+    <div class="actions">
+     <a class="button primary" href="https://ieeexplore.ieee.org/document/11084542" target="_blank" rel="noopener"><svg><use href="#paper"/></svg>Read paper<svg class="small"><use href="#up-right"/></svg></a>
+     <a class="button" href="#citation"><svg><use href="#braces"/></svg>BibTeX</a>
+    </div>
+   </div>
+   <figure class="demo" aria-label="Interactive comparison of decoded frames">
+    <div class="stage">
+     <img id="after" src="assets/cfte-afib.png" alt="AFIB reconstruction with a straight grid behind the speaker">
+     <img id="before" src="assets/cfte.png" alt="CFTE reconstruction with a warped grid behind the speaker">
+     <div class="labels" aria-live="polite"><span id="baseLabel">CFTE</span><span id="ourLabel">CFTE + AFIB</span></div>
+     <div class="divider"><span><svg viewBox="0 0 28 22"><path d="m9 6-5 5 5 5m10-10 5 5-5 5"/></svg></span></div>
+     <input type="range" id="split" min="0" max="100" value="43" aria-label="Reveal more of the baseline on the left or AFIB on the right">
+    </div>
+    <figcaption>
+     <div class="frames" role="group" aria-label="Select a comparison">
+      <button aria-pressed="true" aria-label="CFTE, window grid" data-method="CFTE" data-before="assets/cfte.png" data-scene="window grid"><img src="assets/cfte-afib.png" alt=""></button>
+      <button aria-pressed="false" aria-label="CFTE, wood grain" data-method="CFTE" data-before="assets/wall.jpg" data-scene="wood grain"><img src="assets/wall-afib.jpg" alt=""></button>
+      <button aria-pressed="false" aria-label="FOMM, wall" data-method="FOMM" data-before="assets/fomm.jpg" data-scene="wall"><img src="assets/fomm-afib.jpg" alt=""></button>
+      <button aria-pressed="false" aria-label="FV2V, chair and paneling" data-method="FV2V" data-before="assets/fv2v.jpg" data-scene="chair and paneling"><img src="assets/fv2v-afib.jpg" alt=""></button>
+     </div>
+     <span class="hint"><svg viewBox="0 0 24 24"><path d="M2 12h20M6 8l-4 4 4 4m12-8 4 4-4 4M12 4v3m0 10v3"/></svg>Drag to compare</span>
+    </figcaption>
+   </figure>
+  </div>
+ </section>
+ <div class="metrics">
+  <div class="wrap numbers">
+   <div><svg viewBox="0 0 32 32"><path d="M3 7l10 10 5-5 11 12m-10 0h10V14"/></svg><div><strong>52.13%</strong><p>Average bitrate savings vs. VVC</p></div></div>
+   <div><svg viewBox="0 0 32 32"><circle cx="13" cy="10" r="6"/><path d="M2 28v-2a9 8 0 0 1 9-7h4a9 8 0 0 1 9 7v2M23 5a5 5 0 0 1 0 10m3 5q5 2 4 8"/></svg><div><strong>88.89%</strong><p>Preference for CFTE + AFIB</p></div></div>
+   <div><svg viewBox="0 0 32 32"><path d="m2 10 14-7 14 7-14 7zM2 16l14 7 14-7M2 22l14 7 14-7"/></svg><div><strong>3 backbones</strong><p>CFTE, FOMM and FV2V</p></div></div>
+  </div>
+ </div>
+ <section class="wrap section" id="method">
+  <div class="intro-row"><div><p class="eyebrow">Method</p><h2>How AFIB works</h2></div>
+  <p>When a speaker moves, a generative video codec can bend the window frame or wall behind them. AFIB keeps the scene fixed by combining an <b>animated foreground</b> with an <b>inpainted background</b>. It works with existing face animation models without retraining them.</p></div>
+  <figure class="diagram">
+   <div class="flow">
+    <figure><img src="assets/input.png" alt="Speaker seated against a paneled wall"><figcaption>First frame</figcaption></figure>
+    <svg><use href="#arrow"/></svg>
+    <div class="bases">
+     <figure><img src="assets/portrait.png" alt="Isolated portrait on a neutral fill"><figcaption>Foreground</figcaption></figure>
+     <span>+</span>
+     <figure><img src="assets/room.png" alt="Room with the region behind the speaker filled in"><figcaption>Background</figcaption></figure>
+    </div>
+    <svg><use href="#arrow"/></svg>
+    <figure><img src="assets/fusion.jpg" alt="Animated speaker over the reconstructed room"><figcaption>Decoded frame</figcaption></figure>
+   </div>
+   <figcaption>Frames from Figure 2 of the paper</figcaption>
+  </figure>
+  <div class="steps">
+   <div><h3><span>01</span> Separate the layers</h3><p>The encoder segments the speaker in the first frame. An inpainting model fills in the area behind them, creating a complete background.</p></div>
+   <div><h3><span>02</span> Transmit motion</h3><p>The encoder sends both base pictures once. For each subsequent frame, it sends only compact motion features extracted from the speaker.</p></div>
+   <div><h3><span>03</span> Recombine at the decoder</h3><p>The decoder animates the portrait and blends it with the same background for every frame. The scene stays still as the speaker moves.</p></div>
+  </div>
+  <div class="customize">
+   <div><h3>Changing the background</h3><p>The chroma-key variant uses a distinct color behind the speaker. The decoder can then replace that color with a new scene without running a segmentation model.</p><small>CFTE and three CFTE + AFIB (CK) outputs from Figure 6</small></div>
+   <div class="gallery">
+    <figure><img src="assets/original.png" alt="Speaker decoded by CFTE"><figcaption>CFTE</figcaption></figure>
+    <figure><img src="assets/wave.png" alt="Speaker in front of a wave"><figcaption>Wave</figcaption></figure>
+    <figure><img src="assets/field.png" alt="Speaker in front of a sports field"><figcaption>Field</figcaption></figure>
+    <figure><img src="assets/flowers.png" alt="Speaker with pink flowers behind her"><figcaption>Flowers</figcaption></figure>
+   </div>
+  </div>
+ </section>
+ <section class="results" id="results">
+  <div class="wrap section">
+   <p class="eyebrow">Results</p>
+   <h2>Performance on JVET CFVQA</h2>
+   <p>Across 18 test sequences, AFIB improved mean perceptual quality for all three backbones at both compression settings. The gain varied with motion.</p>
+   <div class="controls">
+    <h3>Perceptual quality</h3>
+    <div class="choices">
+     <div role="group" aria-label="Sequence subset"><button aria-pressed="true" data-subset="0">All sequences</button><button aria-pressed="false" data-subset="1">High motion</button></div>
+     <div role="group" aria-label="Quantization parameter"><button aria-pressed="true" data-qp="0">QP 22</button><button aria-pressed="false" data-qp="1">QP 52</button></div>
+    </div>
+   </div>
+   <table><caption id="qualityCaption" class="sr">Mean 1−DISTS for all sequences at QP 22</caption>
+    <thead><tr><th scope="col">Backbone</th><th scope="col">Baseline</th><th scope="col">+ AFIB</th><th scope="col">Gain</th></tr></thead>
+    <tbody id="quality">
+     <tr><th scope="row">CFTE</th><td>0.8692</td><td>0.8782</td><td>+0.0090</td></tr>
+     <tr><th scope="row">FOMM</th><td>0.8654</td><td>0.8715</td><td>+0.0061</td></tr>
+     <tr><th scope="row">FV2V</th><td>0.8636</td><td>0.8692</td><td>+0.0056</td></tr>
+    </tbody>
+   </table>
+   <small id="notes" aria-live="polite">Table 1 · Mean 1−DISTS at QP 22 for all 18 sequences. Higher is better. Gains use the displayed means.</small>
+   <a class="doi data-link" href="AFIB-Table1.csv" download="AFIB-CFVQA-Table1.csv"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></svg>Download per-sequence scores (CSV)</a>
+   <div class="findings">
+    <div><h3>Bitrate savings</h3><p>At matched 1−DISTS, AFIB saved an average of 52.13% in bitrate across the three backbones compared with Versatile Video Coding (VVC).</p>
+     <div class="plot" aria-label="Bitrate savings over VVC">
+      <div>CFTE<i style="--bar:53.57%"></i><b>53.57%</b></div>
+      <div>FOMM<i style="--bar:33.07%"></i><b>33.07%</b></div>
+      <div>FV2V<i style="--bar:69.74%"></i><b>69.74%</b></div>
+     </div><small>Table 2 · Bitrate reduction relative to VVC</small></div>
+    <div><h3>Viewer preference</h3><p>Twelve participants compared pairs of decoded clips at QP 22. For each pair, they chose the version they would prefer in a video call.</p>
+     <div class="plot" aria-label="Share of comparisons favoring AFIB">
+      <div>CFTE<i style="--bar:88.89%"></i><b>88.89%</b></div>
+      <div>FOMM<i style="--bar:78.24%"></i><b>78.24%</b></div>
+      <div>FV2V<i style="--bar:73.15%"></i><b>73.15%</b></div>
+     </div><small>Table 3 · Share of comparisons favoring AFIB</small></div>
+   </div>
+  </div>
+ </section>
+ <section class="wrap section" id="citation">
+  <div class="cite-head"><div><p class="eyebrow">Citation</p><h2>Cite this paper</h2></div>
+   <div class="actions"><a class="button" href="citation.bib" download="gehlot2025afib.bib"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></svg>.bib</a><button class="button primary" id="copy"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">Copy BibTeX</span></button></div>
+  </div>
+  <p class="survey">The <a href="https://arxiv.org/abs/2506.07369v2">GFVC survey by Chen et al.</a> lists this method as <b>GFVC_DCB</b> (reference 34). The original paper uses <b>AFIB</b> for the fusion of the animated foreground with the inpainted background.</p>
+  <pre><code id="bib">@inproceedings{gehlot2025afib,
+  author    = {Shiv Gehlot and Guan-Ming Su and Peng Yin and Sean McCarthy and Gary J. Sullivan},
+  title     = {A Generative Face Video Coding Framework with Disentangled and Consistent Background},
+  booktitle = {2025 IEEE International Conference on Image Processing (ICIP)},
+  year      = {2025},
+  pages     = {546--551},
+  doi       = {10.1109/ICIP55913.2025.11084542}
+}</code></pre>
+  <a class="doi" href="https://doi.org/10.1109/ICIP55913.2025.11084542">10.1109/ICIP55913.2025.11084542 <svg><use href="#up-right"/></svg></a>
+ </section>
+</main>
+<footer><div class="wrap"><p><a class="all-research" href="../index.html">← All research</a><br>Gehlot et al. · IEEE ICIP 2025<br>Paper and figures © 2025 IEEE. Comparisons use Figures 1 and 4.</p><a href="#overview">Back to top <svg><use href="#arrow"/></svg></a></div></footer>
+</body>
+</html>
