@@ -9,11 +9,12 @@ The public paths after deployment are
 https://shivgahlout.github.io/research/
 https://shivgahlout.github.io/research/afib/
 https://shivgahlout.github.io/research/lvicar/
+https://shivgahlout.github.io/research/archival-video/
 
 Adding another paper
 1. Add a folder such as research/new-paper/ containing its index.html, figures and other assets. Use relative paths inside this folder.
 2. Edit research/papers.json. Add a comma after the previous closing brace, then insert another object before the final closing bracket. Replace the example values below.
-3. Commit your changes. The published list reloads from papers.json, with newest years first. Items within a year follow their order in the file.
+3. Commit your changes. The published list reloads from papers.json, in the order given in papers.json.
 
 {
   "title": "Full paper title",
@@ -31,13 +32,19 @@ Adding another paper
 Only title, year and venue are required. Remove unused fields. You can include a paper without a project page, a project without a thumbnail, or an external project URL. Add a code URL with the key "code". Set "spotlight" to true or supply an "award" string when appropriate. AFIB uses the optional second image for comparison.
 
 Offline preview
-Opening research/index.html directly from a downloaded folder shows both LViCAR and AFIB. To test changes to the JSON locally, serve the repository root with python3 -m http.server 8000 --bind 127.0.0.1 and open http://127.0.0.1:8000/research/ in a browser. The website loads DM Sans from Google Fonts when available and otherwise uses system fonts.
+Opening research/index.html directly from a downloaded folder shows all three publications. To test changes to the JSON locally, serve the repository root with python3 -m http.server 8000 --bind 127.0.0.1 and open http://127.0.0.1:8000/research/ in a browser. The website loads DM Sans from Google Fonts when available and otherwise uses system fonts.
 
 The AFIB project uses Figures 1, 2, 4 and 6 from the ICIP 2025 paper, © 2025 IEEE. Confirm permission to use these excerpts before publishing. Table 1 scores are rounded as printed. Table 2 is the source for bitrate savings.
 
 
-Upgrading from version 2
-Upload research/lvicar/ and the updated research/index.html and research/papers.json. If you added more papers, merge the new LViCAR record into your copy of papers.json. The AFIB files are unchanged.
-
 LViCAR
 The project uses cropped or scaled examples from Figures 1, 2, 5 and 8 of the MMGR 2025 paper by Shiv Gehlot and Guan-Ming Su (https://doi.org/10.1145/3746266.3762159), shared under CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/). Keep this credit with the images. The six examples are still images from the paper. The basketball scene has only compressed and LViCAR crops. Select any of the other five scenes to compare alternative models. Scores and the reported average come from Table 1. The count of sequences with the lowest score is derived from the printed entries.
+
+Repository
+The research index and the survey link to https://github.com/shivgahlout/Awesome-Video-Restoration. The repository README links back to the survey. The survey CSV and BibTeX also ship with the repository. Keep these copies in sync.
+
+Upgrading from version 3
+Copy research/archival-video/ and update research/index.html, research/research.js and research/papers.json. If you already added other papers, merge the survey entry into your list. The website reads the records in file order. The offline fallback is a static copy in research/index.html. Keep it in sync for visitors who disable JavaScript.
+
+Archival video survey
+The six image excerpts are from Figure 2 of the authors’ ICNC 2026 paper, © 2026 IEEE. Check reuse permissions before publishing. The full PDF is linked at the conference site. The 28 selected entries are indexed by reference number. The dataset list provides additional resources. To add an entry, copy a list item in archival-video/index.html, set its data attributes and links, then update the count, task options, and reading-list.csv. The page loads without a build step.

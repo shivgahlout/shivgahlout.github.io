@@ -1,5 +1,5 @@
-// The public index is built from papers.json, newest year first.
-// The pre-rendered list also makes the first paper available without JavaScript.
+// The public index is built from papers.json, in the order chosen by the author.
+// The pre-rendered list also makes all papers available without JavaScript.
 'use strict';
 function renderPapers(items) {
   const esc = value => String(value).replace(/[&<>"']/g, c =>
@@ -27,7 +27,7 @@ function renderPapers(items) {
     const authors = (p.authors || []).map(name => name === 'Shiv Gehlot' ? '<strong>Shiv Gehlot</strong>' : esc(name)).join(', ');
     const title = esc(p.title);
     const body = [
-      '<div class="details"><span>' + esc(p.venue) + (p.spotlight ? ' · Spotlight' : '') + '</span>',
+      '<div class="details"><span>' + esc(p.venue) + ' · ' + p.year + (p.spotlight ? ' · Spotlight' : '') + '</span>',
       p.award ? '<span class="award">' + trophy + esc(p.award) + '</span>' : '',
       '</div><h3>' + (link(dest, title) || title) + '</h3>',
       authors ? '<p class="authors">' + authors + '</p>' : '',
@@ -35,6 +35,7 @@ function renderPapers(items) {
       '<div class="links">',
       link(project, 'Project page' + arrow, 'class="project"'),
       link(paper, 'Paper' + external, 'target="_blank" rel="noopener noreferrer"'),
+      link(url(p.repository), 'GitHub' + external, 'target="_blank" rel="noopener noreferrer"'),
       link(url(p.code), 'Code' + external, 'target="_blank" rel="noopener noreferrer"'),
       link(url(p.bibtex), 'BibTeX' + download, 'download'),
       '</div>'
@@ -42,14 +43,12 @@ function renderPapers(items) {
     return '<article' + (frames ? '' : ' class="no-image"') + '>' + frames + '<div>' + body + '</div></article>';
   }
   if (!Array.isArray(items) || !items.length) throw Error('Expected a nonempty paper list.');
-  const years = new Map();
+  const ordered = [];
   for (const p of items) {
     if (!p.title || !p.venue || !Number.isInteger(p.year)) throw Error('Check title, venue and year.');
-    if (!years.has(p.year)) years.set(p.year, []);
-    years.get(p.year).push(entry(p));
+    ordered.push(entry(p));
   }
-  return [...years.keys()].sort((a,b) => b-a).map(year =>
-    '<section><h2>' + year + '</h2>' + years.get(year).join('\n') + '</section>').join('\n');
+  return '<section><h2>Selected publications</h2>'+ordered.join('\n')+'</section>';
 }
 if (location.protocol !== 'file:') {
   fetch('./papers.json', {cache:'no-cache'})

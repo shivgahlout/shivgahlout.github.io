@@ -24,6 +24,26 @@
     "comparisonAlt": "With AFIB the grid stays straight."
   },
   {
+    "title": "Deep Restoration of Archival Videos: Developments, Challenges, and Opportunities",
+    "authors": [
+      "Shiv Gehlot",
+      "Sri Harsha Musunuri",
+      "Sutanu Bera",
+      "Aupendu Kar",
+      "Guan-Ming Su"
+    ],
+    "year": 2026,
+    "venue": "IEEE ICNC · Survey",
+    "summary": "How do grain, blur and repeated compression accumulate in archival footage? Explore the artifacts and the methods that address them.",
+    "project": "archival-video/",
+    "paper": "https://www.conf-icnc.org/2026/papers/p734-gehlot.pdf",
+    "bibtex": "archival-video/citation.bib",
+    "thumbnail": "archival-video/assets/examples.webp",
+    "thumbnailLabel": "Six examples from the survey",
+    "thumbnailAlt": "Film grain, motion blur, low light, NTSC artifacts, interlacing and compression.",
+    "repository": "https://github.com/shivgahlout/Awesome-Video-Restoration"
+  },
+  {
     "title": "LViCAR: Diffusion Models for Perceptual Quality Enhancement in Video Compression Artifact Reduction",
     "authors": [
       "Shiv Gehlot",
