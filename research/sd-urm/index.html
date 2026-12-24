@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SD-URM: Stable-Diffusion Based Zero-Shot Universal Restoration Model</title>
+<link rel="canonical" href="https://shivgahlout.github.io/research/sd-urm/">
+<meta name="description" content="Explore how SD-URM uses a learned degradation model to guide Stable Diffusion when an image contains several distortions at once.">
+<meta name="citation_title" content="SD-URM: Stable-Diffusion Based Zero-Shot Universal Restoration Model">
+<meta name="citation_author" content="Lee, Dae Yeol">
+<meta name="citation_author" content="Gehlot, Shiv">
+<meta name="citation_author" content="Zhang, Lijun">
+<meta name="citation_author" content="Su, Guan-Ming">
+<meta name="citation_conference_title" content="2025 IEEE International Conference on Image Processing Workshops (ICIPW)">
+<meta name="citation_publication_date" content="2025">
+<meta name="citation_firstpage" content="197">
+<meta name="citation_lastpage" content="202">
+<meta name="citation_doi" content="10.1109/ICIPW68931.2025.11385987">
+<meta property="og:title" content="SD-URM · Zero-shot image restoration">
+<meta property="og:description" content="How can a diffusion model restore an image affected by multiple degradations?">
+<meta property="og:url" content="https://shivgahlout.github.io/research/sd-urm/">
+<link rel="icon" href="mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap top">
+<a href="#overview" class="brand"><img src="mark.svg" width="30" height="30" alt="">SD-URM</a>
+<nav aria-label="Sections"><a href="#overview" aria-current="location">Overview</a><a href="#method">Method</a><a href="#citation">Citation</a></nav>
+<a class="back" href="../index.html">← Research</a>
+</div></header>
+<main>
+<section class="wrap hero" id="overview">
+<div class="intro">
+<a class="venue" target="_blank" rel="noopener" href="https://cmsworkshops.com/ICIP2025/view_paper.php?PaperNum=2918">IEEE ICIP Workshops 2025 ↗</a>
+<h1>SD-URM: Stable-Diffusion Based Zero-Shot Universal Restoration Model</h1>
+<div class="authors"><span>Dae Yeol Lee<sup>1*</sup></span> · <span><a href="https://shivgahlout.github.io/">Shiv Gehlot</a><sup>1*</sup></span><br><span>Lijun Zhang<sup>2</sup></span> · <span>Guan-Ming Su<sup>1</sup></span></div>
+<p class="affiliation"><sup>1</sup> Dolby Laboratories &nbsp; <sup>2</sup> University of Massachusetts Amherst</p>
+<p class="equal">* Equal contribution</p>
+<div class="actions"><a class="btn main" target="_blank" rel="noopener" href="https://doi.org/10.1109/ICIPW68931.2025.11385987">IEEE Xplore ↗</a><a class="btn" href="#method">Method ↓</a><a class="btn" href="#citation">BibTeX</a></div>
+</div>
+<figure class="lab">
+<div class="heading"><h2>Input simulator</h2><button type="button" id="reset">Reset</button></div>
+<div class="compare" id="compare">
+<img id="chart" src="target.svg" width="800" height="450" alt="An original resolution test chart with fine spokes, colored squares and line patterns.">
+<canvas id="distorted" width="800" height="450" aria-hidden="true"></canvas>
+<div class="line" aria-hidden="true"><span>‹ ›</span></div>
+<input type="range" id="split" min="0" max="100" value="47" aria-label="Reveal more of the original chart">
+</div>
+<div class="key"><span>Original chart</span><span>Simulated input</span></div>
+<div class="options" role="group" aria-label="Combine image degradations">
+<button type="button" aria-pressed="true" data-effect="blur">Blur</button>
+<button type="button" aria-pressed="false" data-effect="res">Low resolution</button>
+<button type="button" aria-pressed="false" data-effect="gray">Grayscale</button>
+<button type="button" aria-pressed="false" data-effect="mask">Missing pixels</button>
+<button type="button" aria-pressed="true" data-effect="dark">Low light</button>
+</div>
+<figcaption>Combine effects and drag the divider to compare the chart with a simulated input. See the paper for SD-URM results.</figcaption>
+</figure>
+</section>
+<section class="about" id="method"><div class="wrap story">
+<h2>Restoring an image with several distortions</h2>
+<div><p>Imagine a dim photo taken with a moving camera. Brightening it reveals the motion blur. Sharpening it still leaves the shadows hard to read. Both distortions affect the same pixels, so treating each in isolation can miss part of the problem.</p>
+<p>SD-URM uses a learnable degradation model to separate the effects of distortion from the underlying image content. That information guides a pretrained Stable Diffusion model as it samples a restored image.</p></div>
+</div></section>
+<section class="wrap block method">
+<h2>How degradation guidance works</h2>
+<div class="steps">
+<article><span>01</span><h3>Observe the input</h3><p>The image may be blurred, downsampled, grayscale, partially missing or poorly lit. More than one condition can be present.</p></article>
+<article><span>02</span><h3>Model the distortion</h3><p>The degradation model estimates how the observation differs from clean image content. This gives the restoration process information specific to the input.</p></article>
+<article><span>03</span><h3>Guide diffusion sampling</h3><p>Stable Diffusion supplies a prior over natural images. The estimated degradation guides sampling toward a reconstruction consistent with the observation.</p></article>
+</div>
+<p class="reading">The paper evaluates individual and combined degradations. <a class="textlink" href="https://ieeexplore.ieee.org/document/11385987" target="_blank" rel="noopener">Read the experimental results on IEEE Xplore ↗</a></p>
+</section>
+<section class="wrap block" id="citation">
+<div class="heading"><h2>Citation</h2><div class="out"><a href="citation.bib" download="lee2025sdurm.bib">Download .bib ↓</a><button type="button" class="btn" id="copy" aria-live="polite">Copy BibTeX</button></div></div>
+<pre id="bib">@inproceedings{lee2025sdurm,
+  author    = {Lee, Dae Yeol and Gehlot, Shiv and Zhang, Lijun and Su, Guan-Ming},
+  title     = {{SD-URM}: Stable-Diffusion Based Zero-Shot Universal Restoration Model},
+  booktitle = {2025 IEEE International Conference on Image Processing Workshops (ICIPW)},
+  year      = {2025},
+  pages     = {197--202},
+  doi       = {10.1109/ICIPW68931.2025.11385987}
+}</pre>
+<a class="textlink" href="https://doi.org/10.1109/ICIPW68931.2025.11385987" target="_blank" rel="noopener">doi.org/10.1109/ICIPW68931.2025.11385987 ↗</a>
+</section>
+</main>
+<footer><div class="wrap"><a href="../index.html">← All research</a><a href="../archival-video/index.html">Archival video restoration →</a></div></footer>
+</body></html>
