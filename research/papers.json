@@ -76,13 +76,16 @@
       "Dae Yeol Lee",
       "Shiv Gehlot"
     ],
-    "summary": "SD-URM learns how an image was degraded and uses that information to guide Stable Diffusion during restoration, even when several distortions occur together.",
+    "summary": "SD-URM uses Stable Diffusion to restore images with several distortions at once. Here it reconstructs missing pixels, removes blur and restores color in a single sampling run.",
     "project": "sd-urm/",
     "paper": "https://doi.org/10.1109/ICIPW68931.2025.11385987",
     "bibtex": "sd-urm/citation.bib",
-    "thumbnail": "sd-urm/target.svg",
-    "thumbnailLabel": "Explore five image degradations",
-    "thumbnailAlt": "A resolution test chart with a radial target, color patches and fine line patterns."
+    "thumbnail": "sd-urm/cat-input.webp",
+    "thumbnailLabel": "Degraded input",
+    "thumbnailAlt": "A blurry grayscale photograph of a cat with missing pixels.",
+    "comparison": "sd-urm/cat-restored.webp",
+    "comparisonLabel": "SD-URM",
+    "comparisonAlt": "The cat after inpainting, deblurring and colorization with SD-URM."
   },
   {
     "title": "SyncTrack4D: Cross-Video Motion Alignment and Video Synchronization with Multi-Video 4D Gaussian Splatting",
