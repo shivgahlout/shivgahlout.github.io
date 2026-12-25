@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SD-URM: Stable-Diffusion Based Zero-Shot Universal Restoration Model</title>
 <link rel="canonical" href="https://shivgahlout.github.io/research/sd-urm/">
-<meta name="description" content="Explore how SD-URM uses a learned degradation model to guide Stable Diffusion when an image contains several distortions at once.">
+<meta name="description" content="Compare SD-URM with GDP on combined image degradations. Explore zero-shot restoration with Stable Diffusion 2.1 and results on ImageNet, LOL and VE-LOL-CAP.">
 <meta name="citation_title" content="SD-URM: Stable-Diffusion Based Zero-Shot Universal Restoration Model">
 <meta name="citation_author" content="Lee, Dae Yeol">
 <meta name="citation_author" content="Gehlot, Shiv">
@@ -19,16 +19,17 @@
 <meta property="og:title" content="SD-URM · Zero-shot image restoration">
 <meta property="og:description" content="How can a diffusion model restore an image affected by multiple degradations?">
 <meta property="og:url" content="https://shivgahlout.github.io/research/sd-urm/">
+<meta property="og:image" content="https://shivgahlout.github.io/research/sd-urm/cat-restored.webp">
 <link rel="icon" href="mark.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-<script defer src="app.js"></script>
+<link rel="stylesheet" href="styles.css?v=2">
+<script defer src="app.js?v=2"></script>
 </head>
 <body>
 <header><div class="wrap top">
 <a href="#overview" class="brand"><img src="mark.svg" width="30" height="30" alt="">SD-URM</a>
-<nav aria-label="Sections"><a href="#overview" aria-current="location">Overview</a><a href="#method">Method</a><a href="#citation">Citation</a></nav>
+<nav aria-label="Sections"><a href="#overview" aria-current="location">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Citation</a></nav>
 <a class="back" href="../index.html">← Research</a>
 </div></header>
 <main>
@@ -39,40 +40,127 @@
 <div class="authors"><span>Dae Yeol Lee<sup>1*</sup></span> · <span><a href="https://shivgahlout.github.io/">Shiv Gehlot</a><sup>1*</sup></span><br><span>Lijun Zhang<sup>2</sup></span> · <span>Guan-Ming Su<sup>1</sup></span></div>
 <p class="affiliation"><sup>1</sup> Dolby Laboratories &nbsp; <sup>2</sup> University of Massachusetts Amherst</p>
 <p class="equal">* Equal contribution</p>
-<div class="actions"><a class="btn main" target="_blank" rel="noopener" href="https://doi.org/10.1109/ICIPW68931.2025.11385987">IEEE Xplore ↗</a><a class="btn" href="#method">Method ↓</a><a class="btn" href="#citation">BibTeX</a></div>
+<p class="dek">Can one diffusion model fill in missing pixels, remove blur and restore color at the same time? SD-URM uses the degraded image itself to guide each denoising step, without task-specific training.</p>
+<div class="actions"><a class="btn main" target="_blank" rel="noopener" href="https://doi.org/10.1109/ICIPW68931.2025.11385987">IEEE Xplore ↗</a><a class="btn" href="#results">Results ↓</a><a class="btn" href="#citation">BibTeX</a></div>
 </div>
-<figure class="lab">
-<div class="heading"><h2>Input simulator</h2><button type="button" id="reset">Reset</button></div>
+<figure class="lab" aria-label="Comparisons from Figure 3">
+<div class="heading">
+  <label for="source">Compare with</label>
+  <select id="source"><option value="0">Degraded input</option><option value="1">GDP-x₀</option><option value="3">Ground truth</option></select>
+</div>
 <div class="compare" id="compare">
-<img id="chart" src="target.svg" width="800" height="450" alt="An original resolution test chart with fine spokes, colored squares and line patterns.">
-<canvas id="distorted" width="800" height="450" aria-hidden="true"></canvas>
-<div class="line" aria-hidden="true"><span>‹ ›</span></div>
-<input type="range" id="split" min="0" max="100" value="47" aria-label="Reveal more of the original chart">
+  <div class="layer left"><img src="cat.webp" alt="" width="1640" height="411" fetchpriority="high"></div>
+  <div class="layer right"><img src="cat.webp" alt="" width="1640" height="411"></div>
+  <div class="line" aria-hidden="true"><span>‹ ›</span></div>
+  <input type="range" id="split" min="0" max="100" value="48" aria-label="Comparison divider" aria-describedby="example">
 </div>
-<div class="key"><span>Original chart</span><span>Simulated input</span></div>
-<div class="options" role="group" aria-label="Combine image degradations">
-<button type="button" aria-pressed="true" data-effect="blur">Blur</button>
-<button type="button" aria-pressed="false" data-effect="res">Low resolution</button>
-<button type="button" aria-pressed="false" data-effect="gray">Grayscale</button>
-<button type="button" aria-pressed="false" data-effect="mask">Missing pixels</button>
-<button type="button" aria-pressed="true" data-effect="dark">Low light</button>
+<div class="key"><span id="left-label">Degraded input</span><span>SD-URM</span></div>
+<div class="scenes" role="group" aria-label="Choose an example">
+  <button type="button" data-scene="cat" data-task="Colorization, 25% inpainting and deblurring" data-height="411" data-panel="c" aria-label="Cat" title="Cat · Colorization, 25% inpainting and deblurring" aria-pressed="true"><img src="cat.webp" width="1640" height="411" alt="" loading="lazy"></button>
+  <button type="button" data-scene="scale" data-task="Colorization and deblurring" data-height="408" data-panel="a" aria-label="Dial" title="Dial · Colorization and deblurring" aria-pressed="false"><img src="scale.webp" width="1640" height="408" alt="" loading="lazy"></button>
+  <button type="button" data-scene="corn" data-task="25% inpainting and deblurring" data-height="408" data-panel="b" aria-label="Corn" title="Corn · 25% inpainting and deblurring" aria-pressed="false"><img src="corn.webp" width="1640" height="408" alt="" loading="lazy"></button>
+  <button type="button" data-scene="cabinet" data-task="Low-light enhancement and deblurring" data-height="274" data-panel="d" aria-label="Cabinet" title="Cabinet · Low-light enhancement and deblurring" aria-pressed="false"><img src="cabinet.webp" width="1640" height="274" alt="" loading="lazy"></button>
+  <button type="button" data-scene="kitchen" data-task="Low-light enhancement and 25% inpainting" data-height="274" data-panel="e" aria-label="Kitchen" title="Kitchen · Low-light enhancement and 25% inpainting" aria-pressed="false"><img src="kitchen.webp" width="1640" height="274" alt="" loading="lazy"></button>
 </div>
-<figcaption>Combine effects and drag the divider to compare the chart with a simulated input. See the paper for SD-URM results.</figcaption>
+<figcaption><span id="example" aria-live="polite">Fig. 3c · Colorization, 25% inpainting and deblurring</span><br>Drag the divider or use the arrow keys to compare.</figcaption>
 </figure>
 </section>
 <section class="about" id="method"><div class="wrap story">
-<h2>Restoring an image with several distortions</h2>
-<div><p>Imagine a dim photo taken with a moving camera. Brightening it reveals the motion blur. Sharpening it still leaves the shadows hard to read. Both distortions affect the same pixels, so treating each in isolation can miss part of the problem.</p>
-<p>SD-URM uses a learnable degradation model to separate the effects of distortion from the underlying image content. That information guides a pretrained Stable Diffusion model as it samples a restored image.</p></div>
+<h2>How SD-URM works</h2>
+<div><p>Consider a blurry grayscale photo with missing pixels. If a candidate restoration is plausible, applying the same distortions to it should reproduce the input. SD-URM uses this comparison to refine its estimate of the clean image at each step of reverse diffusion.</p>
+<p>For each task, the model combines the relevant degradation operations. It can keep known operations fixed and fit unknown parameters during inference. The same degradation model carries over from one timestep to the next.</p></div>
 </div></section>
-<section class="wrap block method">
-<h2>How degradation guidance works</h2>
+<section class="wrap block method" aria-label="Restoration pipeline">
+<figure>
+<a class="diagram" href="pipeline.webp" target="_blank" rel="noopener" aria-label="Open Figure 2 at full resolution"><img src="pipeline.webp" width="3964" height="1650" loading="lazy" alt="The outer diffusion loop predicts a latent clean image. An inner image-space loop refines the decoded estimate and degradation model before re-encoding."></a>
+<figcaption>Fig. 2 · One sampling step in SD-URM. <a class="textlink" href="pipeline.webp" target="_blank" rel="noopener">Enlarge diagram ↗</a></figcaption>
+</figure>
 <div class="steps">
-<article><span>01</span><h3>Observe the input</h3><p>The image may be blurred, downsampled, grayscale, partially missing or poorly lit. More than one condition can be present.</p></article>
-<article><span>02</span><h3>Model the distortion</h3><p>The degradation model estimates how the observation differs from clean image content. This gives the restoration process information specific to the input.</p></article>
-<article><span>03</span><h3>Guide diffusion sampling</h3><p>Stable Diffusion supplies a prior over natural images. The estimated degradation guides sampling toward a reconstruction consistent with the observation.</p></article>
+<article><span>01</span><h3>Estimate a clean image</h3><p>Stable Diffusion 2.1 predicts the noise in the current latent using an empty prompt. The VAE decoder turns the resulting clean latent estimate into an image.</p></article>
+<article><span>02</span><h3>Reproduce the input</h3><p>The inner loop degrades the estimate and compares it with the observed image. Gradient updates refine the image and any learnable degradation parameters.</p></article>
+<article><span>03</span><h3>Guide the next step</h3><p>The VAE encoder maps the refined image back to latent space. The sampler uses that estimate for the next denoising step. The pretrained model weights stay fixed.</p></article>
 </div>
-<p class="reading">The paper evaluates individual and combined degradations. <a class="textlink" href="https://ieeexplore.ieee.org/document/11385987" target="_blank" rel="noopener">Read the experimental results on IEEE Xplore ↗</a></p>
+</section>
+<section class="wrap block" id="results">
+<h2>Restoring combined degradations</h2>
+<p class="lead">SD-URM improved all four metrics over GDP-x<sub>0</sub> in the nine comparisons in Tables 3 and 4. In the single-pass comparison, GDP targeted the first task in each combination. SD-URM modeled the full combination.</p>
+<div class="choices" role="group" aria-label="Choose a dataset">
+<button type="button" data-set="0" aria-controls="dataset-0" aria-pressed="true">ImageNet</button>
+<button type="button" data-set="1" aria-controls="dataset-1" aria-pressed="false">LOL</button>
+<button type="button" data-set="2" aria-controls="dataset-2" aria-pressed="false">VE-LOL-CAP</button>
+</div>
+<div id="dataset-0" class="dataset">
+<table><caption>Table 3 · ImageNet · 1,000 validation images</caption>
+<thead><tr><th scope="col">Method</th><th scope="col">PSNR ↑</th><th scope="col">SSIM ↑</th><th scope="col">FID ↓</th><th scope="col">LPIPS ↓</th></tr></thead>
+<tbody><tr class="task"><th colspan="5" scope="rowgroup">Colorization + deblurring</th></tr>
+<tr><th scope="row">GDP-x<sub>0</sub></th><td>18.65</td><td>0.56</td><td>123.88</td><td>0.61</td></tr>
+<tr><th scope="row">SD-URM</th><td>19.08</td><td>0.71</td><td>62.80</td><td>0.41</td></tr>
+</tbody>
+<tbody><tr class="task"><th colspan="5" scope="rowgroup">25% inpainting + deblurring</th></tr>
+<tr><th scope="row">GDP-x<sub>0</sub></th><td>23.62</td><td>0.66</td><td>56.22</td><td>0.42</td></tr>
+<tr><th scope="row">SD-URM</th><td>27.25</td><td>0.76</td><td>34.47</td><td>0.29</td></tr>
+</tbody>
+<tbody><tr class="task"><th colspan="5" scope="rowgroup">Colorization + 25% inpainting + deblurring</th></tr>
+<tr><th scope="row">GDP-x<sub>0</sub></th><td>14.80</td><td>0.28</td><td>217.42</td><td>0.63</td></tr>
+<tr><th scope="row">SD-URM</th><td>19.67</td><td>0.68</td><td>77.75</td><td>0.45</td></tr>
+</tbody>
+</table></div>
+<div id="dataset-1" class="dataset">
+<table><caption>Table 4 · LOL · 15 test pairs</caption>
+<thead><tr><th scope="col">Method</th><th scope="col">PSNR ↑</th><th scope="col">SSIM ↑</th><th scope="col">FID ↓</th><th scope="col">LPIPS ↓</th></tr></thead>
+<tbody><tr class="task"><th colspan="5" scope="rowgroup">Low-light enhancement + deblurring</th></tr>
+<tr><th scope="row">GDP-x<sub>0</sub></th><td>15.87</td><td>0.58</td><td>198.93</td><td>0.50</td></tr>
+<tr><th scope="row">SD-URM</th><td>16.65</td><td>0.64</td><td>159.31</td><td>0.40</td></tr>
+</tbody>
+<tbody><tr class="task"><th colspan="5" scope="rowgroup">Low-light enhancement + 25% inpainting</th></tr>
+<tr><th scope="row">GDP-x<sub>0</sub></th><td>13.56</td><td>0.21</td><td>311.66</td><td>0.64</td></tr>
+<tr><th scope="row">SD-URM</th><td>16.30</td><td>0.65</td><td>210.36</td><td>0.45</td></tr>
+</tbody>
+<tbody><tr class="task"><th colspan="5" scope="rowgroup">Low-light enhancement + deblurring + 25% inpainting</th></tr>
+<tr><th scope="row">GDP-x<sub>0</sub></th><td>13.63</td><td>0.17</td><td>382.26</td><td>0.69</td></tr>
+<tr><th scope="row">SD-URM</th><td>15.98</td><td>0.62</td><td>238.35</td><td>0.48</td></tr>
+</tbody>
+</table></div>
+<div id="dataset-2" class="dataset">
+<table><caption>Table 4 · VE-LOL-CAP · 100 test pairs</caption>
+<thead><tr><th scope="col">Method</th><th scope="col">PSNR ↑</th><th scope="col">SSIM ↑</th><th scope="col">FID ↓</th><th scope="col">LPIPS ↓</th></tr></thead>
+<tbody><tr class="task"><th colspan="5" scope="rowgroup">Low-light enhancement + deblurring</th></tr>
+<tr><th scope="row">GDP-x<sub>0</sub></th><td>14.19</td><td>0.50</td><td>187.24</td><td>0.56</td></tr>
+<tr><th scope="row">SD-URM</th><td>15.94</td><td>0.60</td><td>162.10</td><td>0.46</td></tr>
+</tbody>
+<tbody><tr class="task"><th colspan="5" scope="rowgroup">Low-light enhancement + 25% inpainting</th></tr>
+<tr><th scope="row">GDP-x<sub>0</sub></th><td>13.01</td><td>0.24</td><td>235.37</td><td>0.61</td></tr>
+<tr><th scope="row">SD-URM</th><td>15.93</td><td>0.65</td><td>172.34</td><td>0.49</td></tr>
+</tbody>
+<tbody><tr class="task"><th colspan="5" scope="rowgroup">Low-light enhancement + deblurring + 25% inpainting</th></tr>
+<tr><th scope="row">GDP-x<sub>0</sub></th><td>13.07</td><td>0.19</td><td>299.48</td><td>0.68</td></tr>
+<tr><th scope="row">SD-URM</th><td>14.20</td><td>0.58</td><td>216.95</td><td>0.55</td></tr>
+</tbody>
+</table></div>
+<p class="note">Higher PSNR (dB) and SSIM are better. Lower FID and LPIPS are better. Inpainting masks 25% of pixels at random.</p>
+<aside class="timing">
+  <h3>53 seconds per image</h3>
+  <p>For the ImageNet combinations in Table 3, SD-URM averaged 53 seconds per image on an NVIDIA A100, compared with 1,238 seconds for GDP. SD-URM used 50 diffusion steps with 100 inner updates each. GDP used 1,000 iterations.</p>
+</aside>
+<details>
+<summary>Single-degradation results</summary>
+<table class="single">
+<caption>Tables 1 and 2 · SD-URM</caption>
+<thead><tr><th scope="col">Task</th><th scope="col">PSNR ↑</th><th scope="col">SSIM ↑</th><th scope="col">FID ↓</th></tr></thead>
+<tbody>
+<tr><th scope="row">4× super-resolution</th><td>26.53</td><td>0.72</td><td>31.87</td></tr>
+<tr><th scope="row">Deblurring</th><td>28.96</td><td>0.81</td><td>17.85</td></tr>
+<tr><th scope="row">25% inpainting</th><td>35.15</td><td>0.94</td><td>8.04</td></tr>
+<tr><th scope="row">Colorization</th><td>18.92</td><td>0.85</td><td>45.66</td></tr>
+<tr><th scope="row">Low-light enhancement</th><td>17.23</td><td>0.64</td><td>91.94</td></tr>
+</tbody></table>
+<p class="note">Low-light enhancement was evaluated on LOL. The other four tasks were evaluated on ImageNet.</p>
+</details>
+<details>
+<summary>More restoration examples</summary>
+<figure><a href="examples.webp" target="_blank" rel="noopener"><img src="examples.webp" loading="lazy" width="3556" height="1773" alt="Figure 1. Eighteen input and restoration pairs for individual and combined tasks. Open at full resolution."></a>
+<figcaption>Fig. 1 · Each pair shows the input on the left and SD-URM on the right. LOLE denotes low-light enhancement. <a href="examples.webp" class="textlink" target="_blank" rel="noopener">Enlarge figure ↗</a></figcaption></figure>
+</details>
 </section>
 <section class="wrap block" id="citation">
 <div class="heading"><h2>Citation</h2><div class="out"><a href="citation.bib" download="lee2025sdurm.bib">Download .bib ↓</a><button type="button" class="btn" id="copy" aria-live="polite">Copy BibTeX</button></div></div>
